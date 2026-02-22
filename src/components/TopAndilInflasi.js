@@ -81,6 +81,7 @@ export default function TopAndilInflasi({
       },
     },
   };
+  const dynamicHeight = Math.max(data.length * 55, 300);
 
   const downloadChart = () => {
     if (!chartRef.current) return;
@@ -134,18 +135,12 @@ export default function TopAndilInflasi({
           </button>
         </div>
       </div>
-  
       {/* Tinggi chart dibuat dinamis: 300px di HP, 450px di Desktop */}
-      <div className="relative w-full overflow-auto h-[300px] md:h-[450px] bg-slate-50/30 rounded-2xl p-2 md:p-4 border border-slate-100 shadow-inner">
-        <Bar
-          ref={chartRef}
-          data={chartData}
-          options={{
-            ...options,
-            maintainAspectRatio: false, // Penting supaya chart ngikutin tinggi container
-            responsive: true,
-          }}
-        />
+      <div
+        className="relative w-full overflow-y-auto overflow-x-auto bg-slate-50/30 rounded-2xl p-2 md:p-4 border border-slate-100 shadow-inner"
+        style={{ height: dynamicHeight }}
+      >
+        <Bar ref={chartRef} data={chartData} options={options} />
       </div>
     </div>
   );

@@ -728,7 +728,7 @@ export default function Dashboard() {
                 value={selectedItem}
                 error={errors.item}
               />
-              <div className="mt-6">
+              <div className="mt-6 max-h-[450px] overflow-y-auto overflow-x-auto">
                 {loadingAndil ? (
                   <LoadingDetail className="flex items-center justify-center h-[300px] md:h-[450px]" />
                 ) : (

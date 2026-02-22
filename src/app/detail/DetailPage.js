@@ -209,6 +209,7 @@ export default function Dashboard() {
       const response = await fetch("/api/getKelompok?flag=" + filterType);
       const data = await response.json();
       setItem(data);
+      // console.log("data kelompok:", data);
     } catch (error) {
       console.error("Error fetching filter data:", error);
     }
@@ -243,6 +244,7 @@ export default function Dashboard() {
     // Tambahin parameter kodeFilter
     try {
       // Tambahkan &kode_filter=${kodeFilter} di ujung URL
+      // console.log("selectedKodeItem:", selectedKodeItem);
       if (!selectedKodeItem) {
         setDataGraph([]);
         return;
@@ -263,9 +265,13 @@ export default function Dashboard() {
     try {
       let url = "";
       let data = [];
+
       if (selectedItem) {
         url = `/api/getDataDetail?tipe=${tipe}&nama=${selectedItem}&tahun=${selectedTahun}&bulan=${selectedBulan}`;
+        // console.log(url);
         const response = await fetch(url);
+
+        // console.log(response.json());
         data = await response.json();
       }
       if (data && Array.isArray(data)) {
@@ -399,7 +405,7 @@ export default function Dashboard() {
                   options={
                     item && item.result
                       ? item.result.map((itm, index) => ({
-                          value: itm.NamaKomoditas,
+                          value: itm.Kode,
                           label: itm.NamaKomoditas,
                         }))
                       : []
@@ -407,10 +413,7 @@ export default function Dashboard() {
                   value={selectedItem}
                   onChange={(value) => {
                     setSelectedItem(value);
-                    setSelectedKodeItem(
-                      item.result.find((itm) => itm.NamaKomoditas === value)
-                        ?.Kode,
-                    );
+                    setSelectedKodeItem(value);
                     if (filterType === 1) {
                       setSelectedType(2);
                     } else if (filterType === 2) {
@@ -466,11 +469,11 @@ export default function Dashboard() {
             <div className="mb-6 flex justify-between items-start">
               <div>
                 <h2 className="text-lg font-semibold text-slate-900 tracking-tight capitalize">
-                  Data {selectedItem} - {namaBulan[selectedBulan - 1]}{" "}
+                  Data {listData?.[0]?.NamaKomoditas } - {namaBulan[selectedBulan - 1]}{" "}
                   {selectedTahun}
                 </h2>
                 <h3 className="text-xs text-slate-500 font-medium mt-1">
-                  Analisis Nilai {tipe} untuk {selectedItem}
+                  Nilai {tipe}
                 </h3>
               </div>
 
@@ -505,7 +508,7 @@ export default function Dashboard() {
                     {/* Container scroll hanya untuk tabel */}
                     <div className="overflow-y-auto overflow-x-auto max-h-[450px]">
                       <table className="min-w-full border-collapse">
-                        <thead className="sticky top-0 z-10 bg-orange-500 text-white">
+                        <thead className="sticky top-0 z-0 bg-orange-500 text-white">
                           <tr>
                             <th className="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider">
                               {filterType == 1
@@ -602,7 +605,7 @@ export default function Dashboard() {
                     error={errors.item}
                   />
                 </div>
-                <div className="min-h-[400px]">
+                <div className="max-h-[450px] overflow-y-auto overflow-x-auto ">
                   {loadingAndil ? (
                     <div className="h-[400px] flex items-center justify-center">
                       <LoadingDetail />

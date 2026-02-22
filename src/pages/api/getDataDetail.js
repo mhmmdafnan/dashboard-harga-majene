@@ -63,7 +63,7 @@ export default async function handler(req, res) {
     }
     // Filter dulu berdasarkan komoditas
     const filteredKomoditas = data.filter(
-      (item) => item["Nama Komoditas"] === nama,
+      (item) => item["Kode Komoditas"] == nama,
     );
 
     if (filteredKomoditas.length === 0) return [];
